@@ -1,0 +1,25 @@
+{
+  "meals": [
+    {
+      "meal": "Dinner",
+      "order": 1,
+      "guests": 5,
+      "yield": 4,
+      "limit": 2
+    },
+    {
+      "meal": "Lunch",
+      "order": 2,
+      "guests": 3,
+      "yield": 2,
+      "limit": 0
+    }
+  ],
+  "links": [
+    {
+      "from": "Dinner",
+      "to": "Lunch",
+      "cap": 3
+    }
+  ]
+}

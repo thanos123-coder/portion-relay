@@ -1,0 +1,33 @@
+{
+  "name": "Portion Relay",
+  "slug": "portion-relay",
+  "job": "Plan how many batches of familiar meals to prepare when household attendance changes and later meals can use portions from earlier ones.",
+  "category": "Household logistics",
+  "color": "#116653",
+  "tint": "#e1f3eb",
+  "story": "Tess plans dinner for five followed by lunch for three. Dinner makes four portions per batch and lunch can use dinner portions. Two dinner batches cover both meals. If one extra guest comes, lunch needs another portion from somewhere.",
+  "tables": {
+    "meals": "Give each meal a unique meal code, distinct positive order, nonnegative whole guests, positive portions per batch yield and nonnegative whole limit on batches.",
+    "links": "Each from meal may supply a later to meal up to the whole quantity cap in portions. Add one row per approved pairing. A portion counts once."
+  },
+  "method": "Try up to 10,000 batch combinations across at most 12 meals. For each, construct a flow network from produced portions to that meal and explicitly linked later meals, respecting caps. Use augmenting paths to maximize servings without double spending. Compare plans by fewest missing portions, then batches, then unused portions and input order.",
+  "handoff": "Read plan for batch counts and shortfalls, transfers for portions to set aside and totals for unused portions. Check every link before confirming guest counts. Add a guest and compare batch changes.",
+  "limits": "Portions must be comparable sizes. Links describe household choices only. The tool makes no judgment about storage or suitability. Transfers cannot cascade through another meal.",
+  "checks": "With lunch production disabled, two batches cover five plus three through a cap of three. A sixth dinner guest leaves one missing overall. Removing the link leaves lunch three short.",
+  "pilot": "Replay one week from the household’s meal calendar. Count spare portions discarded and unplanned batches under each approach.",
+  "review": {
+    "change": "Each extra-guest trial shows revised transfers, including cancelled links, new portions and remaining capacity. Failed trials retain the original transfers.",
+    "guide": "Filter guestTransfers by extraGuestAt and check covered. Use portions as the new amount on each link and change to identify what moves.",
+    "test": "Adding a guest at D redirects A’s portion from C to D and sends B’s spare portion to C. Closing that second link preserves the original transfer and leaves the guest uncovered.",
+    "limit": "Only links used in the original or revised plan appear. Trials are independent and cannot be combined without recalculating the meal plan."
+  },
+  "upgrade": {
+    "table": "guestTrials",
+    "title": "Plan for one more guest",
+    "guide": "Read each trial independently. Check whether fixed batches work, which meal could make one more batch and how many servings would remain missing or unused across the whole plan.",
+    "example": "A fourth lunch guest goes short with the original limits. Allowing one lunch batch produces two portions, covers the guest and leaves one unused.",
+    "change": "Each meal now has an extra-guest rehearsal that preserves existing servings and tests one additional batch within the limits.",
+    "limit": "Existing transfers may be rearranged along approved links while previously served counts stay protected. Each trial adds one guest to just one meal."
+  },
+  "tip": "Compare unused portions at the source with remaining transfer capacity. Cooking more cannot help a later meal across a link already at its cap."
+}

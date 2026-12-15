@@ -1,0 +1,19 @@
+{
+  "name": "portion-relay",
+  "version": "0.2.0",
+  "description": "Plan how many batches of familiar meals to prepare when household attendance changes and later meals can use portions from earlier ones.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "portion-relay": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

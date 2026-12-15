@@ -1,0 +1,58 @@
+{
+  "title": "Lunch can cook one batch",
+  "note": "Plan lunch for five and allow one two-portion lunch batch. Together with three dinner portions it covers everyone, using three batches in total.",
+  "input": {
+    "meals": [
+      {
+        "meal": "Dinner",
+        "order": 1,
+        "guests": 5,
+        "yield": 4,
+        "limit": 2
+      },
+      {
+        "meal": "Lunch",
+        "order": 2,
+        "guests": 5,
+        "yield": 2,
+        "limit": 1
+      }
+    ],
+    "links": [
+      {
+        "from": "Dinner",
+        "to": "Lunch",
+        "cap": 3
+      }
+    ]
+  },
+  "table": "plan",
+  "expected": [
+    {
+      "meal": "Dinner",
+      "order": 1,
+      "guests": 5,
+      "batches": 2,
+      "made": 8,
+      "own": 5,
+      "incoming": 0,
+      "outgoing": 3,
+      "served": 5,
+      "missing": 0,
+      "unused": 0
+    },
+    {
+      "meal": "Lunch",
+      "order": 2,
+      "guests": 5,
+      "batches": 1,
+      "made": 2,
+      "own": 2,
+      "incoming": 3,
+      "outgoing": 0,
+      "served": 5,
+      "missing": 0,
+      "unused": 0
+    }
+  ]
+}
